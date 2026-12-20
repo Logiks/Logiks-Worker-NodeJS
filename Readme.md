@@ -1,6 +1,6 @@
-# Logiks Microapp Worker
+# Logiks Worker - NodeJS
 
-A **Microapp Worker** is an independent, containerisable Node.js service that bundles everything needed to deliver a fully functional application once it connects to a properly configured **MicroAppServer**. Workers can be hot‑plugged into and removed from the AppServer at runtime, enabling rapid development and deployment of services **without restarting the full service stack**.
+A **Logiks Worker** is an independent, containerisable Node.js service that bundles everything needed to deliver a fully functional application once it connects to a properly configured **Logiks-AppServer**. Workers can be hot‑plugged into and removed from the AppServer at runtime, enabling rapid development and deployment of services **without restarting the full service stack**.
 
 Each worker exposes a `plugins/` folder where plugins (microapps) are dropped in and hot‑loaded into the running process. This decouples the enterprise platform from individual development requirements — teams can ship features as self‑contained plugins.
 
@@ -21,7 +21,7 @@ Workers support **blue/green deployment** via the `WORKER_COLOR` flag, so traffi
 
 - **Node.js** 18+ and npm
 - A running **transporter** reachable by both the worker and the AppServer — e.g. Redis (`redis://127.0.0.1:6379`) or NATS (`nats://localhost:4222`)
-- A running **MicroAppServer** configured with the same transporter and serializer and a matching `CLUSTER_TOKEN`
+- A running **Logiks-AppServer** configured with the same transporter and serializer and a matching `CLUSTER_TOKEN`
 - *(optional)* [PM2](https://pm2.keymetrics.io/) for production process management
 
 ## Getting Started
@@ -29,14 +29,14 @@ Workers support **blue/green deployment** via the `WORKER_COLOR` flag, so traffi
 ### Installation
 
 ```bash
-git clone git@github.com:Logiks/Logiks-Microapps-Boilerplate-NodeJS.git
-cd Logiks-Microapps-Boilerplate-NodeJS/
+git clone https://github.com/Logiks/Logiks-Worker-NodeJS.git
+cd Logiks-Worker-NodeJS/
 npm install
 ```
 
 ### Configuration
 
-Copy the sample environment file and edit it so the worker points at the **same transporter and serializer** the MicroAppServer is connected, using the **same `CLUSTER_TOKEN`**:
+Copy the sample environment file and edit it so the worker points at the **same transporter and serializer** the Logiks-AppServer is connected, using the **same `CLUSTER_TOKEN`**:
 
 ```bash
 cp env_sample .env
